@@ -62,8 +62,8 @@ Collect repeated raw individual samples, alternate A/B order, and repeat process
 
 Inspect optimized IR or assembly to check that the intended work remains inside the measured repetitions. `@inline(never)`, a sink or a salt alone does not prove that the optimizer retained it. Recheck this after relevant compiler or harness changes. Reject hoisted or eliminated-work runs before comparing timings. Host timings and simulator results do not establish iPhone device performance. Equal time or a slowdown can be a valid investigation result.
 
-## Run the supplied standalone example
+## Standalone example
 
-[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/c23ffa0b727487bab1ba9129e6677aea414b81f4/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
+[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/d54eff079fd8a26138ec082dd962d11d248421c2/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
 
-The [standalone example guide](https://github.com/ivan-magda/swift-struct-layout-skill/blob/main/examples/README.md) covers the Swift 6 toolchain, temporary build output and cleanup. Use the example to illustrate the layout calculation. Only measurements of the actual project declaration in its target configuration can validate a proposed change.
+The [standalone example guide](https://github.com/ivan-magda/swift-struct-layout-skill/blob/d54eff079fd8a26138ec082dd962d11d248421c2/examples/README.md) covers the Swift 6 toolchain, temporary build output and cleanup. Use the example to illustrate the layout calculation. Only measurements of the actual project declaration in its target configuration can validate a proposed change.

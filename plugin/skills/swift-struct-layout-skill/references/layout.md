@@ -13,7 +13,7 @@ Use this reference to reason about padding and choose comparisons. In a source-o
 For ordinary native Swift aggregates with known field layouts, use this model:
 
 1. Start at byte zero with an aggregate alignment of one.
-2. For each stored field in the proposed order, round the current byte position up to a multiple of the field’s alignment. Record that offset.
+2. For each actual stored instance field in the proposed order, round the current byte position up to a multiple of the field’s alignment. Record that offset.
 3. Advance from that offset by the field’s **size**, not its stride. The aggregate alignment is the greatest alignment seen so far.
 4. The final byte position is the aggregate size. Round it up to a multiple of the aggregate alignment for the stride, with a minimum stride of one byte.
 
