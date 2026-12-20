@@ -14,6 +14,9 @@ Use it to review one type, find promising candidates across a module, or investi
 - [A layout example](#a-layout-example)
 - [Project structure](#project-structure)
 - [Contributing](#contributing)
+- [Troubleshooting](#troubleshooting)
+- [Support](#support)
+- [License](#license)
 
 ## Background
 
@@ -52,9 +55,20 @@ Install from this GitHub repository with the [Skills CLI](https://skills.sh/docs
 npx skills add https://github.com/ivan-magda/swift-struct-layout-skill --skill swift-struct-layout-skill
 ```
 
-Choose your coding agent when prompted. The installer discovers the skill from the root `SKILL.md`; no provider-specific plugin is required.
+Choose your coding agent when prompted. The Skills CLI finds the skill under `plugin/skills/swift-struct-layout-skill/`.
 
 A source-only review needs access to your code. Layout measurements need an appropriate Swift toolchain and, where relevant, the target SDK or runtime.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add ivan-magda/swift-struct-layout-skill
+/plugin install swift-struct-layout-skill@swift-struct-layout-skill
+```
+
+### Manual installation
+
+Copy or link [`swift-struct-layout-skill`](plugin/skills/swift-struct-layout-skill/) into your agent’s skills directory. If you linked the repository root, repoint that link to `plugin/skills/swift-struct-layout-skill/`. Update scripts that read the former root `SKILL.md`.
 
 ## Usage
 
@@ -92,30 +106,42 @@ Each cell is one byte. **Size** spans the value's inline representation, includi
 
 This example saves **8 bytes per element slot**. At two million elements, the occupied slots would total 32 MB instead of 48 MB. That arithmetic excludes reserved capacity, allocation overhead and referenced storage; it does not establish a reduction in application footprint or an execution-time improvement.
 
-The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. Follow the [measurement instructions](references/measurement.md#run-the-supplied-standalone-example) to reproduce it on your toolchain.
+The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. Follow the [measurement instructions](plugin/skills/swift-struct-layout-skill/references/measurement.md#run-the-supplied-standalone-example) to reproduce it on your toolchain.
 
-For cases where sorting fails or a child's size matters more than its stride, see the [layout guide](references/layout.md).
+For cases where sorting fails or a child's size matters more than its stride, see the [layout guide](plugin/skills/swift-struct-layout-skill/references/layout.md).
 
 ## Project structure
 
 ```text
 swift-struct-layout-skill/
-├── SKILL.md
-├── references/
-│   ├── triage.md
-│   ├── layout.md
-│   ├── compatibility.md
-│   └── measurement.md
+├── .claude-plugin/marketplace.json
+├── plugin/
+│   ├── .claude-plugin/
+│   └── skills/swift-struct-layout-skill/
+│       ├── SKILL.md
+│       └── references/
 ├── examples/
 │   └── layout-probe.swift
 └── assets/
     └── struct-layout.svg
 ```
 
-[SKILL.md](SKILL.md) selects the depth of work and links to the relevant reference. The guides provide [source-only triage](references/triage.md), [layout reasoning](references/layout.md), [compatibility checks](references/compatibility.md) and [measurement methods](references/measurement.md).
+[SKILL.md](plugin/skills/swift-struct-layout-skill/SKILL.md) selects the depth of work and links to the relevant reference. The guides provide [source-only triage](plugin/skills/swift-struct-layout-skill/references/triage.md), [layout reasoning](plugin/skills/swift-struct-layout-skill/references/layout.md), [compatibility checks](plugin/skills/swift-struct-layout-skill/references/compatibility.md) and [measurement methods](plugin/skills/swift-struct-layout-skill/references/measurement.md).
 
 ## Contributing
 
 Issues and pull requests are welcome. For a layout finding, include the relevant declaration, compiler and target configuration, before/after measurements, and the behavior or contract that must be preserved. For a timing claim, include a reproducible workload and individual samples.
 
 Keep additions focused on guidance that changes an agent's decisions. Prefer primary Swift documentation and reproducible examples over universal size tables or claims inferred from one machine.
+
+## Troubleshooting
+
+For the standalone probe, use the repository checkout. The plugin includes the measurement guide and links to the Swift source on GitHub. Run `npx skills list` in your project or `npx skills list -g` for a global install. For the Claude Code plugin, check `claude plugin details swift-struct-layout-skill@swift-struct-layout-skill` and restart Claude Code after an update.
+
+## Support
+
+[Open a GitHub issue](https://github.com/ivan-magda/swift-struct-layout-skill/issues) with your agent version, install command and a small example that reproduces the problem.
+
+## License
+
+[MIT](LICENSE)

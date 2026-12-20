@@ -46,4 +46,4 @@ State scope/depth and the decision first. Include evidence or labeled assumption
 
 `count × Δstride` estimates occupied element-slot savings. Capacity, allocator overhead, owned buffers, process footprint and time require their respective evidence. Add a persistent layout test only for a real budget or representation contract, not an incidental observed number.
 
-For a standalone illustration, see [the runnable probe](examples/layout-probe.swift) and its [running instructions](references/measurement.md#run-the-supplied-standalone-example).
+For a standalone illustration, see [the runnable probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/c90670393aa1dce9e5082f1b163d8b25a0f838e5/examples/layout-probe.swift) and its [running instructions](references/measurement.md#run-the-supplied-standalone-example).

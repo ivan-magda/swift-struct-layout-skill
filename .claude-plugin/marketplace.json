@@ -1,0 +1,32 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "swift-struct-layout-skill",
+  "description": "An AI agent skill for reviewing and optimizing the memory layout of native Swift structs.",
+  "owner": {
+    "name": "Ivan Magda"
+  },
+  "plugins": [
+    {
+      "name": "swift-struct-layout-skill",
+      "version": "1.0.1",
+      "description": "An AI agent skill for reviewing and optimizing the memory layout of native Swift structs.",
+      "author": {
+        "name": "Ivan Magda"
+      },
+      "license": "MIT",
+      "keywords": [
+        "swift",
+        "memory-layout",
+        "stride",
+        "alignment",
+        "padding",
+        "optimization"
+      ],
+      "category": "development",
+      "source": "./plugin",
+      "skills": [
+        "./skills/swift-struct-layout-skill"
+      ]
+    }
+  ]
+}
