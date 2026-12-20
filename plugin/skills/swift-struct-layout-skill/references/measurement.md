@@ -64,7 +64,7 @@ Inspect optimized IR or assembly to check that the intended work remains inside 
 
 ## Run the supplied standalone example
 
-[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/c90670393aa1dce9e5082f1b163d8b25a0f838e5/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
+[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/c23ffa0b727487bab1ba9129e6677aea414b81f4/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
 
 The probe lives in the [source repository](https://github.com/ivan-magda/swift-struct-layout-skill). The installed skill includes this guide. To run the example, use a repository checkout and a Swift 6 toolchain. Run these commands from the repository root.
 
