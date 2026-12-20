@@ -1,4 +1,4 @@
-// Standalone declaration experiment. Run instructions: ../plugin/skills/swift-struct-layout-skill/references/measurement.md
+// Standalone declaration experiment. Run instructions: README.md in this folder
 // The two declarations contain the same logical fields in different orders.
 // Confirm compatibility and measure the real project type before changing it.
 
