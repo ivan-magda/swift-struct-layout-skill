@@ -1,6 +1,6 @@
 {
   "name": "swift-struct-layout-skill",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "An AI agent skill for reviewing and optimizing the memory layout of native Swift structs.",
   "author": {
     "name": "Ivan Magda"

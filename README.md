@@ -98,7 +98,7 @@ If a target is unavailable, the agent reports what it could establish and what r
 
 ## A layout example
 
-The [standalone probe](examples/layout-probe.swift) contains two structs with the same logical fields: two `Bool` flags and an `Int64` value. On the measured target, moving the value before the flags reduces the stride from 24 to 16 bytes.
+The [standalone probe](plugin/skills/swift-struct-layout-skill/examples/layout-probe.swift) contains two structs with the same logical fields: two `Bool` flags and an `Int64` value. On the measured target, moving the value before the flags reduces the stride from 24 to 16 bytes.
 
 ![Byte layout of the same fields before and after reordering. Original: size 17, stride 24, alignment 8. Reordered: size 10, stride 16, alignment 8.](assets/struct-layout.svg)
 
@@ -106,7 +106,7 @@ Each cell is one byte. **Size** spans the value's inline representation, includi
 
 This example saves **8 bytes per element slot**. At two million elements, the occupied slots would total 32 MB instead of 48 MB. That arithmetic excludes reserved capacity, allocation overhead and referenced storage; it does not establish a reduction in application footprint or an execution-time improvement.
 
-The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. Follow the [measurement instructions](examples/README.md) to reproduce it on your toolchain.
+The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. To reproduce it offline, open the installed skill folder and follow the [measurement instructions](plugin/skills/swift-struct-layout-skill/references/measurement.md#run-the-supplied-standalone-example). The [repository example](examples/README.md) uses the same source.
 
 For cases where sorting fails or a child's size matters more than its stride, see the [layout guide](plugin/skills/swift-struct-layout-skill/references/layout.md).
 
@@ -119,6 +119,7 @@ swift-struct-layout-skill/
 │   ├── .claude-plugin/
 │   └── skills/swift-struct-layout-skill/
 │       ├── SKILL.md
+│       ├── examples/layout-probe.swift
 │       └── references/
 ├── examples/
 │   └── layout-probe.swift
@@ -136,7 +137,7 @@ Keep additions focused on guidance that changes an agent's decisions. Prefer pri
 
 ## Troubleshooting
 
-For the standalone probe, use the repository checkout. The plugin includes the measurement guide and links to the Swift source on GitHub. Run `npx skills list` in your project or `npx skills list -g` for a global install. For the Claude Code plugin, check `claude plugin details swift-struct-layout-skill@swift-struct-layout-skill` and restart Claude Code after an update.
+If the probe is missing, check that you have version 1.0.3 or later. Versions 1.0.1 and 1.0.2 linked to the Swift source on GitHub. From the directory containing the installed `SKILL.md`, check for `examples/layout-probe.swift`. Run `npx skills list` in your project or `npx skills list -g` for a global install. For the Claude Code plugin, check `claude plugin details swift-struct-layout-skill@swift-struct-layout-skill` and restart Claude Code after an update.
 
 ## Support
 

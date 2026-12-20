@@ -14,7 +14,15 @@ npx skills add . --list
 
 In a clean project, install from the PR branch with `npx skills add https://github.com/ivan-magda/swift-struct-layout-skill/tree/<branch>` and try each skill by name. For upgrades, keep a second project on the prior version. After merging, run `npx skills update -p --source ivan-magda/swift-struct-layout-skill` there and check the paths and commit in `skills-lock.json`.
 
-Compile the example from the repository root using the commands in [the measurement guide](examples/README.md).
+Run the offline regression check with a Swift 6 toolchain. First check the files in the bundle.
+
+```sh
+sh tests/offline-probe.sh plugin/skills/swift-struct-layout-skill
+```
+
+Repeat the check with the installed skill directory as the argument for each distribution. For a project install, use `sh tests/offline-probe.sh .agents/skills/swift-struct-layout-skill` from this checkout if you installed here, or supply an absolute path from your disposable project. For Claude Code, use the plugin’s install path from `claude plugin list --json` followed by `/skills/swift-struct-layout-skill`. Check both a fresh install and an upgrade. The test copies the installed skill into an empty directory before compilation so repository files cannot mask a missing example.
+
+Edit the bundled probe and keep the compatibility copy in `examples/` identical except for the first comment pointing to the local guide. The [measurement guide](plugin/skills/swift-struct-layout-skill/references/measurement.md#run-the-supplied-standalone-example) must work from the skill folder without a download.
 
 Install the marketplace from a clean checkout with `claude plugin marketplace add ./`, then run `claude plugin install swift-struct-layout-skill@swift-struct-layout-skill`. Confirm that `claude plugin details swift-struct-layout-skill@swift-struct-layout-skill` lists one skill. Verify manual links point to `plugin/skills/swift-struct-layout-skill/`.
 
