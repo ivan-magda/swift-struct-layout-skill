@@ -1,0 +1,22 @@
+{
+  "name": "swift-struct-layout-skill",
+  "version": "1.0.1",
+  "description": "An AI agent skill for reviewing and optimizing the memory layout of native Swift structs.",
+  "author": {
+    "name": "Ivan Magda"
+  },
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "memory-layout",
+    "stride",
+    "alignment",
+    "padding",
+    "optimization"
+  ],
+  "displayName": "Swift Struct Layout",
+  "homepage": "https://github.com/ivan-magda/swift-struct-layout-skill",
+  "repository": "https://github.com/ivan-magda/swift-struct-layout-skill",
+  "documentationUrl": "https://github.com/ivan-magda/swift-struct-layout-skill#readme",
+  "supportUrl": "https://github.com/ivan-magda/swift-struct-layout-skill/issues"
+}
