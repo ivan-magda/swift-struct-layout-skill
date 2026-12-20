@@ -106,7 +106,7 @@ Each cell is one byte. **Size** spans the value's inline representation, includi
 
 This example saves **8 bytes per element slot**. At two million elements, the occupied slots would total 32 MB instead of 48 MB. That arithmetic excludes reserved capacity, allocation overhead and referenced storage; it does not establish a reduction in application footprint or an execution-time improvement.
 
-The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. Follow the [measurement instructions](plugin/skills/swift-struct-layout-skill/references/measurement.md#run-the-supplied-standalone-example) to reproduce it on your toolchain.
+The figure reflects Apple Swift 6.4, Swift language mode 6, `-O`, native arm64 macOS, with compiler-default SDK and target. It illustrates these declarations in that build. Follow the [measurement instructions](examples/README.md) to reproduce it on your toolchain.
 
 For cases where sorting fails or a child's size matters more than its stride, see the [layout guide](plugin/skills/swift-struct-layout-skill/references/layout.md).
 

@@ -1,6 +1,6 @@
 # Releasing Swift Struct Layout
 
-Keep the existing `vX.Y.Z` tags. Set the same version without the prefix in both Claude manifests. The first packaged update after `v1.0.0` is `v1.0.1`.
+Keep the existing `vX.Y.Z` tags. Set the same version without the prefix in both Claude manifests. Bump the version in the same PR as the plugin changes.
 
 ## Before merging
 
@@ -14,7 +14,7 @@ npx skills add . --list
 
 In a clean project, install from the PR branch with `npx skills add https://github.com/ivan-magda/swift-struct-layout-skill/tree/<branch>` and try each skill by name. For upgrades, keep a second project on the prior version. After merging, run `npx skills update -p --source ivan-magda/swift-struct-layout-skill` there and check the paths and commit in `skills-lock.json`.
 
-Compile the example from the repository root using the commands in [the measurement guide](plugin/skills/swift-struct-layout-skill/references/measurement.md#run-the-supplied-standalone-example).
+Compile the example from the repository root using the commands in [the measurement guide](examples/README.md).
 
 Install the marketplace from a clean checkout with `claude plugin marketplace add ./`, then run `claude plugin install swift-struct-layout-skill@swift-struct-layout-skill`. Confirm that `claude plugin details swift-struct-layout-skill@swift-struct-layout-skill` lists one skill. Verify manual links point to `plugin/skills/swift-struct-layout-skill/`.
 

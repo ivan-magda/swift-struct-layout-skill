@@ -12,18 +12,12 @@ Use this reference to reason about padding and choose comparisons. In a source-o
 
 For ordinary native Swift aggregates with known field layouts, use this model:
 
-```text
-cursor = 0; A = 1
-for each actual stored instance field in candidate order:
-    offset = roundUp(cursor, field.alignment)
-    cursor = offset + field.size
-    A = max(A, field.alignment)
-size = cursor
-alignment = A
-stride = max(1, roundUp(size, A))
-```
+1. Start at byte zero with an aggregate alignment of one.
+2. For each actual stored instance field in the proposed order, round the current byte position up to a multiple of the field’s alignment. Record that offset.
+3. Advance from that offset by the field’s **size**, not its stride. The aggregate alignment is the greatest alignment seen so far.
+4. The final byte position is the aggregate size. Round it up to a multiple of the aggregate alignment for the stride, with a minimum stride of one byte.
 
-This explains the current sequential implementation for suitable types; declaration order is not a universal language guarantee, including for `@frozen`. Frozen ABI obligations are a separate question: see [compatibility](compatibility.md). Empty fields may have observed key-path offsets different from the model cursor. Special aggregate alignment or storage needs a different model. Validate the baseline against the actual type before relying on candidate predictions. [ABI layout](https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst), [IRGen implementation](https://github.com/swiftlang/swift/blob/main/lib/IRGen/StructLayout.cpp), [SE-0260 guarantees](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0260-library-evolution.md#guarantees)
+This explains the current sequential implementation for suitable types; declaration order is not a universal language guarantee, including for `@frozen`. Frozen ABI obligations are a separate question: see [compatibility](compatibility.md). Empty fields may have observed key-path offsets different from the modeled position. Special aggregate alignment or storage needs a different model. Validate the baseline against the actual type before relying on candidate predictions. [ABI layout](https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst), [IRGen implementation](https://github.com/swiftlang/swift/blob/main/lib/IRGen/StructLayout.cpp), [SE-0260 guarantees](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0260-library-evolution.md#guarantees)
 
 ## Nested values and misleading padding metrics
 
@@ -41,7 +35,7 @@ These are model examples assuming 8-byte `UInt64`/`Int64` alignment and 1-byte `
 | Parent: baseline child followed by seven `UInt8` fields | 23 | 24 | Parent before |
 | Parent: reordered child followed by seven `UInt8` fields | 16 | 16 | Useful parent improvement |
 
-Thus `stride - size` measures tail rounding, not removable waste. Even `stride - sum(field.size)` only measures padding at the current level; field sizes include their own internal gaps. Follow a child size reduction through the significant parents and wrappers. Compare a child reorder before proposing flattening or replacing the representation.
+Thus `stride - size` measures tail rounding, not removable waste. Even the difference between stride and the sum of field sizes only measures padding at the current level; field sizes include their own internal gaps. Follow a child size reduction through the significant parents and wrappers. Compare a child reorder before proposing flattening or replacing the representation.
 
 ## Strict counterexample to alignment sorting
 
@@ -59,7 +53,7 @@ There are no equal alignments to explain away the failure. Descending alignment 
 1. Name the important storage: element stride for `[T]`, child size plus actual parent layout for embedding, or the full `T?`/enum/existential representation. State required targets, concrete generic substitutions, and order constraints.
 2. Always include the original order. Compare descending alignment and a few targeted moves that let small fields follow a child with a reusable tail. Preserve meaningful groups and comments where possible.
 3. For a small case, enumerate allowed permutations within an explicit time or candidate budget. For larger cases, use bounded heuristics. Report the explored space and whether the result is the best found or proven within that model.
-4. Use `max(1, roundUp(sum(field.size), maxAlignment))` as an ordinary-model stride lower bound. It may be unattainable. Reaching it proves minimum modeled stride, not minimum size, minimum edits, best parent layout, or fastest execution. Continue comparing if a secondary size/parent objective remains.
+4. For the ordinary model, round the sum of field sizes up to a multiple of the maximum alignment, with a minimum of one byte. This gives a lower bound on stride. It may be unattainable. Reaching it proves minimum modeled stride, not minimum size, minimum edits, best parent layout, or fastest execution. Continue comparing if a secondary size/parent objective remains.
 5. Prefer a less disruptive candidate among equivalent useful results. Define any edit-distance tie-break before claiming a minimum: grouping identical `(size, alignment)` fields can discard a better arrangement of named properties. There is no universal optimum or minimal-diff promise across targets and constraints.
 6. For a measured task, compile and measure selected final candidates in their real context, then recheck affected parents/wrappers. Arithmetic search does not require compiling every permutation. Smaller stride alone proves no CPU speedup.
 
@@ -68,7 +62,7 @@ There are no equal alignments to explain away the failure. Descending alignment 
 | Input | Required treatment |
 | --- | --- |
 | Wrappers, macros, `lazy`, `#if`, generated declarations | Determine actual stored instance fields, including backing storage and active configuration. Computed and static properties are not instance fields. `Mirror` may be customized and is not a complete physical-storage inventory. |
-| `MemoryLayout.offset(of:) == nil` | Record unavailable through this API; it means neither offset zero nor absent storage. Do not manufacture a numeric offset. [Offset API](https://developer.apple.com/documentation/swift/memorylayout/offset(of:)) |
+| `MemoryLayout.offset(of:) == nil` | Record unavailable through this API; it means neither offset zero nor absent storage. Do not manufacture a numeric offset. [MemoryLayout API](https://developer.apple.com/documentation/swift/memorylayout) |
 | Generic or resilient fields | Measure concrete substitutions and relevant module boundaries. Neither a type name nor `@frozen` guarantees compile-time-known size. [SE-0260](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0260-library-evolution.md#guarantees), [metadata](https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeMetadata.rst) |
 | `Optional` and enum payloads | Measure the enclosing representation. Extra inhabitants, spare bits, and padding are distinct; `T?` is not universally `T` plus a Boolean. Padding is not application-owned storage. [Enum layout](https://github.com/swiftlang/swift/blob/main/docs/ABI/TypeLayout.rst), [runtime metadata](https://github.com/swiftlang/swift/blob/main/stdlib/public/runtime/Metadata.cpp) |
 | SIMD and special storage | Use measured size/alignment, not logical lane count. Current standard `SIMD3` uses four-lane storage; its unused lane is not automatically reusable tail padding. Raw-layout, over-aligned, noncopyable synchronization, and intentional separation cases need specialized reasoning. [SIMD definitions](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/SIMDVectorTypes.swift.gyb), [SE-0229](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0229-simd.md) |

@@ -25,7 +25,7 @@ Save the commands and raw output alongside this context:
 | Execution | Whether the probe ran, host/device/simulator, OS/runtime version, and hardware when relevant to the claim |
 | Evidence | Exact probe or entry point, field layouts and unavailable offsets, measured wrappers/parents, before/after values and objective |
 
-`swiftc --version` and `swiftc -print-target-info` help capture toolchain context. Read the actual project build settings and invocation too: these commands do not establish its language mode, flags, SDK override, or resilience settings.
+Record the Swift compiler version and target information. Check the actual project build settings and invocation to establish its language mode, flags, SDK overrides and resilience settings.
 
 Reuse compiled work when compatible, but refresh evidence after a change to the measured declaration, dependent field types, concrete generics, compiler, SDK, target, build configuration, conditional branches, or layout-relevant flags. A cached old stdout does not establish a new parent layout after its child changes. A custom cache or new build system is unnecessary.
 
@@ -62,24 +62,8 @@ Collect repeated raw individual samples, alternate A/B order, and repeat process
 
 Inspect optimized IR or assembly to check that the intended work remains inside the measured repetitions. `@inline(never)`, a sink or a salt alone does not prove that the optimizer retained it. Recheck this after relevant compiler or harness changes. Reject hoisted or eliminated-work runs before comparing timings. Host timings and simulator results do not establish iPhone device performance. Equal time or a slowdown can be a valid investigation result.
 
-## Run the supplied standalone example
+## Standalone example
 
-[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/c23ffa0b727487bab1ba9129e6677aea414b81f4/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
+[The Swift probe](https://github.com/ivan-magda/swift-struct-layout-skill/blob/d54eff079fd8a26138ec082dd962d11d248421c2/examples/layout-probe.swift) compares `Bool, Int64, Bool` with `Int64, Bool, Bool`. It reports the two scalar field layouts, each struct's size/stride/alignment, optional key-path offsets, and the measured stride difference. It contains no universal expected-layout assertions and does not benchmark an application.
 
-The probe lives in the [source repository](https://github.com/ivan-magda/swift-struct-layout-skill). The installed skill includes this guide. To run the example, use a repository checkout and a Swift 6 toolchain. Run these commands from the repository root.
-
-```sh
-(
-probe_dir=$(mktemp -d "${TMPDIR:-/tmp}/swift-layout-probe.XXXXXX") || exit 1
-trap 'rm -f "$probe_dir/layout-probe"; rmdir "$probe_dir"' EXIT
-
-swiftc --version
-swiftc -print-target-info
-uname -a
-printf '%s\n' 'language mode: 6; optimization: -O; SDK/target: compiler defaults'
-swiftc -swift-version 6 -O examples/layout-probe.swift -o "$probe_dir/layout-probe" &&
-  "$probe_dir/layout-probe"
-)
-```
-
-The subshell keeps `probe_dir`, the exit trap, and any `exit` local to this sequence; cleanup runs when it finishes. The temporary executable uses the native compiler defaults; record any SDK or target overrides if you adapt the command. The example declares its own internal types in one module, without library evolution. Cleanup removes only the executable and temporary directory created here. Keep project build caches for repeated real-type probes. Results from this example describe these declarations on the executing target, not the original types in another project or another target.
+The [standalone example guide](https://github.com/ivan-magda/swift-struct-layout-skill/blob/d54eff079fd8a26138ec082dd962d11d248421c2/examples/README.md) covers the Swift 6 toolchain, temporary build output and cleanup. Use the example to illustrate the layout calculation. Only measurements of the actual project declaration in its target configuration can validate a proposed change.
